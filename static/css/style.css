@@ -1,0 +1,176 @@
+/* super harvard bros - style.css
+   fonts: press start 2p (pixel) + poppins. harvard crimson theme. */
+
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/static/fonts/PressStart2P.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face { font-family:'Poppins'; src:url('/static/fonts/Poppins-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Poppins'; src:url('/static/fonts/Poppins-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'Poppins'; src:url('/static/fonts/Poppins-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Poppins'; src:url('/static/fonts/Poppins-800.woff2') format('woff2'); font-weight:800; font-display:swap; }
+
+:root {
+  --crimson: #A51C30;
+  --crimson-dark: #6E1120;
+  --crimson-deep: #3A0812;
+  --gold: #E8C76A;
+  --gold-dark: #B8923C;
+  --cream: #F7F1E3;
+  --ink: #160A10;
+  --px-border: 3px solid #160A10;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: radial-gradient(120% 90% at 50% 0%, #57131f 0%, var(--crimson-deep) 55%, #1c040a 100%);
+  font-family: 'Poppins', sans-serif;
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+h1, h2, h3, .btn { font-family: 'Press Start 2P', monospace; }
+
+/* ---------------- MENU ---------------- */
+#menu { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.bg-photo {
+  position: fixed; inset: 0;
+  background: url('/static/img/campus.jpg') center/cover no-repeat;
+  opacity: .22;
+}
+.menu-inner { position: relative; width: min(940px, 94vw); padding: 28px 0; text-align: center; }
+
+.title-super {
+  font-size: clamp(22px, 4vw, 38px); color: var(--gold);
+  text-shadow: 3px 3px 0 #000, 6px 6px 0 rgba(0,0,0,.35);
+  letter-spacing: 6px; margin-bottom: 10px;
+}
+.title-main {
+  font-size: clamp(30px, 6vw, 64px); color: #fff;
+  text-shadow: 4px 4px 0 var(--crimson), 8px 8px 0 #000;
+  letter-spacing: 2px; margin-bottom: 14px;
+}
+.tagline { font-size: clamp(15px, 2vw, 19px); font-weight: 600; letter-spacing: 2px; margin-bottom: 18px; }
+.tagline .gold { color: var(--gold); }
+
+.menu-body { display: flex; gap: 30px; align-items: stretch; justify-content: center; flex-wrap: wrap; }
+.menu-buttons { display: flex; flex-direction: column; gap: 16px; min-width: 300px; }
+
+.btn {
+  font-size: 14px; padding: 14px 22px; cursor: pointer; color: var(--ink);
+  background: var(--cream); border: var(--px-border); box-shadow: 5px 5px 0 #000;
+  transition: transform .06s ease, box-shadow .06s ease;
+  letter-spacing: 1px; user-select: none;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 #000; }
+.btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #000; }
+.btn-gold { background: var(--gold); }
+.btn-back { margin-top: 22px; font-size: 11px; }
+
+.statue-card {
+  width: 300px; background: var(--cream); color: var(--ink);
+  border: var(--px-border); box-shadow: 6px 6px 0 #000; padding: 12px;
+  transform: rotate(1.2deg);
+}
+.statue-card img { width: 100%; display: block; border: var(--px-border); }
+.statue-card p { font-size: 13px; padding: 10px 4px 2px; line-height: 1.5; }
+
+.menu-footer {
+  margin-top: 34px; font-size: 12px; opacity: .85; letter-spacing: .5px; line-height: 1.7;
+}
+
+/* ---------------- MODALS ---------------- */
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(10, 2, 6, .78); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-card {
+  background: var(--cream); color: var(--ink);
+  border: var(--px-border); box-shadow: 8px 8px 0 #000;
+  padding: 28px; width: min(560px, 96vw); max-height: 92vh; overflow-y: auto;
+  text-align: center;
+}
+.modal-wide { width: min(820px, 96vw); }
+.modal-tiny { width: min(380px, 94vw); }
+.modal-card h2 { font-size: 17px; margin-bottom: 16px; line-height: 1.5; }
+.modal-sub { font-size: 14px; margin-bottom: 16px; color: #4a1a24; }
+
+.modal-card input {
+  font-family: 'Poppins'; font-size: 16px; font-weight: 600;
+  padding: 12px 14px; width: min(320px, 100%);
+  border: var(--px-border); background: #fff; color: var(--ink); outline: none;
+}
+.modal-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.modal-actions .btn { font-size: 11px; }
+
+/* ---------------- LEVEL SELECT ---------------- */
+.level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 10px 0 6px; }
+.level-card {
+  background: #fff; border: var(--px-border); box-shadow: 4px 4px 0 #000;
+  padding: 18px 12px; cursor: pointer; transition: transform .07s;
+  text-align: center; position: relative;
+}
+.level-card:hover:not(.locked) { transform: translateY(-4px); }
+.level-card.locked { filter: grayscale(.9); opacity: .65; cursor: not-allowed; }
+.level-card .lv-num { font-family: 'Press Start 2P'; font-size: 22px; color: var(--crimson); margin-bottom: 8px; }
+.level-card .lv-name { font-family: 'Press Start 2P'; font-size: 11px; line-height: 1.7; margin-bottom: 8px; }
+.level-card .lv-desc { font-size: 12px; color: #555; line-height: 1.5; }
+.level-card .lv-lock { position: absolute; top: 8px; right: 10px; font-size: 16px; }
+
+/* ---------------- HOW TO PLAY ---------------- */
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; text-align: left; }
+@media (max-width: 700px) { .how-grid { grid-template-columns: 1fr; } }
+.how-col h3 { font-size: 11px; color: var(--crimson); margin: 12px 0 10px; }
+.keys { width: 100%; border-collapse: collapse; font-size: 13px; }
+.keys td { padding: 6px 8px; border-bottom: 1px dashed #cbb; }
+.keys td:first-child { font-weight: 700; color: var(--crimson-dark); white-space: nowrap; }
+.how-text { font-size: 13px; line-height: 1.7; }
+.enemy-list, .item-list { list-style: none; }
+.enemy-list li, .item-list li { display: flex; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 13px; line-height: 1.5; }
+.enemy-list img { height: 34px; width: auto; image-rendering: pixelated; }
+.item-list img { height: 26px; width: auto; image-rendering: pixelated; }
+
+/* ---------------- LEADERBOARD ---------------- */
+.loading { font-size: 13px; color: #777; padding: 14px; }
+.scores-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.scores-table th {
+  font-family: 'Press Start 2P'; font-size: 9px; background: var(--crimson); color: #fff;
+  padding: 9px 6px; letter-spacing: 1px;
+}
+.scores-table td { padding: 8px 6px; border-bottom: 1px dashed #ccb; }
+.scores-table tr:nth-child(even) td { background: #faf5e8; }
+.scores-table .me { background: #fdf0c2 !important; }
+.rank-1 { color: #b8860b; font-weight: 800; }
+.empty-note { font-size: 13px; color: #777; padding: 12px; }
+
+/* ---------------- END SCREEN ---------------- */
+.end-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0; }
+.end-stat { background: #fff; border: var(--px-border); padding: 10px 6px; }
+.end-stat .es-v { font-family: 'Press Start 2P'; font-size: 14px; color: var(--crimson); }
+.end-stat .es-k { font-size: 10px; letter-spacing: 1px; color: #777; margin-top: 6px; }
+
+/* ---------------- GAME ---------------- */
+#game-wrap { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; }
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000;
+}
+#touch-controls { position: fixed; bottom: 14px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 16px; pointer-events: none; z-index: 40; }
+.tc {
+  pointer-events: auto; width: 74px; height: 74px; border-radius: 50%;
+  background: rgba(247, 241, 227, .25); color: #fff; font-size: 24px;
+  border: 3px solid rgba(247,241,227,.5); touch-action: none; user-select: none;
+}
+.tc-jump { background: rgba(232, 199, 106, .35); }
+#tc-left, #tc-right { display: flex; align-items: center; justify-content: center; }

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Harvard Bros. — Admit. Enroll. GRADUATE.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ================= GAME CANVAS ================= -->
+  <div id="game-wrap" class="hidden">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="touch-controls" class="hidden">
+      <button class="tc" id="tc-left">◀</button>
+      <button class="tc" id="tc-right">▶</button>
+      <button class="tc tc-jump" id="tc-jump">A</button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN MENU ================= -->
+  <div id="menu">
+    <div class="bg-photo"></div>
+    <div class="menu-inner">
+
+      <header class="title-block">
+        <h1 class="title-super">SUPER</h1>
+        <h1 class="title-main">HARVARD BROS.</h1>
+        <p class="tagline">Admit. Enroll. <span class="gold">GRADUATE.</span></p>
+      </header>
+
+      <div class="menu-body">
+        <nav class="menu-buttons">
+          <button id="btn-start" class="btn btn-gold">▶ START GAME</button>
+          <button id="btn-how" class="btn">📖 HOW TO PLAY</button>
+          <button id="btn-scores" class="btn">🏆 LEADERBOARD</button>
+          <button id="btn-sound" class="btn">🔊 SOUND: ON</button>
+        </nav>
+
+        <aside class="statue-card">
+          <img src="/static/img/statue.jpg" alt="John Harvard statue" />
+          <p><b>john harvard himself</b><br/>touching his shoe is supposed to be good luck.<br/>in this game, just grab the flag instead.</p>
+        </aside>
+      </div>
+
+      <footer class="menu-footer">
+        a cs50 final project thing. made with way too much coffee ☕
+      </footer>
+    </div>
+  </div>
+
+  <!-- ================= LEVEL SELECT ================= -->
+  <div id="modal-levels" class="modal hidden">
+    <div class="modal-card">
+      <h2>SELECT A COURSE</h2>
+      <div class="level-grid" id="level-grid"></div>
+      <button class="btn btn-back" data-close="modal-levels">← BACK</button>
+    </div>
+  </div>
+
+  <!-- ================= NAME MODAL ================= -->
+  <div id="modal-name" class="modal hidden">
+    <div class="modal-card">
+      <h2>WELCOME, FRESHMAN!</h2>
+      <p class="modal-sub">What's your name on the enrollment form?</p>
+      <input id="player-name" maxlength="20" placeholder="e.g. CS-50 Kid" />
+      <div class="modal-actions">
+        <button id="btn-name-ok" class="btn btn-gold">ENROLL →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HOW TO PLAY ================= -->
+  <div id="modal-how" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <h2>HOW TO PLAY</h2>
+      <div class="how-grid">
+        <div class="how-col">
+          <h3>🎮 CONTROLS</h3>
+          <table class="keys">
+            <tr><td>← → / A D</td><td>Walk / Run</td></tr>
+            <tr><td>SPACE / ↑ / W / Z</td><td>Jump (double jump ☕)</td></tr>
+            <tr><td>SHIFT / X</td><td>Sprint</td></tr>
+            <tr><td>P / ESC</td><td>Pause</td></tr>
+            <tr><td>M</td><td>Mute</td></tr>
+          </table>
+          <h3>🎓 MISSION</h3>
+          <p class="how-text">Run to the <b>flag</b>, graduate, and get the highest GPA (score) on the leaderboard.</p>
+        </div>
+        <div class="how-col">
+          <h3>👾 THE ENEMIES</h3>
+          <ul class="enemy-list">
+            <li><img src="/static/img/enemy_pset.png" alt="" /><span><b>Problem Set</b> — stomp it, it's due tomorrow.</span></li>
+            <li><img src="/static/img/enemy_midterm.png" alt="" /><span><b>Midterm</b> — hard to kill, worth more points.</span></li>
+            <li><img src="/static/img/enemy_ghost.png" alt="" /><span><b>Procrastination Ghost</b> — floats. Don't touch.</span></li>
+            <li><img src="/static/img/enemy_final.png" alt="" /><span><b>FINAL EXAM (BOSS)</b> — stomp 5× to pass.</span></li>
+          </ul>
+          <ul class="item-list">
+            <li><img src="/static/img/coin_h.png" alt="" /><span><b>Shield Coin</b> — 100 pts each.</span></li>
+            <li><img src="/static/img/coffee.png" alt="" /><span><b>Espresso Shot</b> — armor + double jump + 1000 pts.</span></li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-back" data-close="modal-how">← BACK</button>
+    </div>
+  </div>
+
+  <!-- ================= LEADERBOARD ================= -->
+  <div id="modal-scores" class="modal hidden">
+    <div class="modal-card">
+      <h2>🏆 TOP 10 — GPA LEADERBOARD</h2>
+      <div id="scores-body"><p class="loading">loading scores...</p></div>
+      <button class="btn btn-back" data-close="modal-scores">← BACK</button>
+    </div>
+  </div>
+
+  <!-- ================= WIN / GAME OVER ================= -->
+  <div id="modal-end" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="end-title">COURSE CLEAR!</h2>
+      <p class="modal-sub" id="end-sub"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <div id="end-name-row" class="hidden">
+        <input id="end-name" maxlength="20" placeholder="Your name" />
+      </div>
+      <div class="modal-actions" id="end-actions">
+        <button id="btn-save" class="btn btn-gold">💾 SAVE SCORE</button>
+        <button id="btn-next" class="btn hidden">NEXT COURSE →</button>
+        <button id="btn-retry" class="btn">↻ RETRY</button>
+        <button id="btn-menu" class="btn">🏠 MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-pause" class="modal hidden">
+    <div class="modal-card modal-tiny">
+      <h2>PAUSED</h2>
+      <p class="modal-sub">The Dean is waiting…</p>
+      <button id="btn-resume" class="btn btn-gold">▶ RESUME</button>
+      <button id="btn-quit" class="btn">🏠 QUIT TO MENU</button>
+    </div>
+  </div>
+
+  <script src="/static/js/game.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
